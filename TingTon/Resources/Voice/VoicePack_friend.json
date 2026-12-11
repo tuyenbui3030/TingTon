@@ -1,0 +1,349 @@
+{
+  "personality": "friend",
+  "version": 1,
+  "lines": {
+    "water": [
+      {
+        "id": "water_01",
+        "text": "Tíng ton! Người ơi, uống nước đi.",
+        "audioFile": "water_01.wav"
+      },
+      {
+        "id": "water_02",
+        "text": "Tíng ton! Thận đang réo kìa.",
+        "audioFile": "water_02.wav"
+      },
+      {
+        "id": "water_03",
+        "text": "Tíng ton! Cơ thể đang hơi khô.",
+        "audioFile": "water_03.wav"
+      },
+      {
+        "id": "water_04",
+        "text": "Tíng ton! Hydration đang có độ trễ nhẹ.",
+        "audioFile": "water_04.wav"
+      },
+      {
+        "id": "water_05",
+        "text": "Tíng ton! Một ngụm thôi, không ai bắt uống cả bình.",
+        "audioFile": "water_05.wav"
+      },
+      {
+        "id": "water_06",
+        "text": "Tíng ton! Cái bình nước ngồi đó nhìn ông nãy giờ.",
+        "audioFile": "water_06.wav"
+      },
+      {
+        "id": "water_07",
+        "text": "Tíng ton! Uống nước đi. Cà phê không tính.",
+        "audioFile": "water_07.wav"
+      },
+      {
+        "id": "water_08",
+        "text": "Tíng ton! Nước thì miễn phí. Đi khám thận thì không.",
+        "audioFile": "water_08.wav"
+      },
+      {
+        "id": "water_09",
+        "text": "Tíng ton! Pin cơ thể còn mười phần trăm. Sạc bằng nước.",
+        "audioFile": "water_09.wav"
+      },
+      {
+        "id": "water_10",
+        "text": "Tíng ton! Trà sữa không phải là nước nha.",
+        "audioFile": "water_10.wav"
+      }
+    ],
+    "walk": [
+      {
+        "id": "walk_01",
+        "text": "Tíng ton! Cái ghế không phải quê hương.",
+        "audioFile": "walk_01.wav"
+      },
+      {
+        "id": "walk_02",
+        "text": "Tíng ton! Ông ngồi từ đời nào rồi?",
+        "audioFile": "walk_02.wav"
+      },
+      {
+        "id": "walk_03",
+        "text": "Tíng ton! Đứng lên đi chiến thần.",
+        "audioFile": "walk_03.wav"
+      },
+      {
+        "id": "walk_04",
+        "text": "Tíng ton! Đi một vòng đi. Bug không chạy theo đâu.",
+        "audioFile": "walk_04.wav"
+      },
+      {
+        "id": "walk_05",
+        "text": "Tíng ton! Chân vẫn còn đó. Dùng thử xem.",
+        "audioFile": "walk_05.wav"
+      },
+      {
+        "id": "walk_06",
+        "text": "Tíng ton! Ngồi lâu quá, cái ghế cũng mệt.",
+        "audioFile": "walk_06.wav"
+      },
+      {
+        "id": "walk_07",
+        "text": "Tíng ton! Đi rót cốc nước, tiện thể làm người lại.",
+        "audioFile": "walk_07.wav"
+      },
+      {
+        "id": "walk_08",
+        "text": "Tíng ton! Hai trăm bước thôi. Không phải chạy marathon.",
+        "audioFile": "walk_08.wav"
+      }
+    ],
+    "eyes": [
+      {
+        "id": "eyes_01",
+        "text": "Tíng ton! Mắt ông sắp xin nghỉ việc rồi.",
+        "audioFile": "eyes_01.wav"
+      },
+      {
+        "id": "eyes_02",
+        "text": "Tíng ton! Cho đôi mắt được sống.",
+        "audioFile": "eyes_02.wav"
+      },
+      {
+        "id": "eyes_03",
+        "text": "Tíng ton! Peak màn hình rồi.",
+        "audioFile": "eyes_03.wav"
+      },
+      {
+        "id": "eyes_04",
+        "text": "Tíng ton! Nhìn ra xa hai mươi giây. Không phải nhìn điện thoại.",
+        "audioFile": "eyes_04.wav"
+      },
+      {
+        "id": "eyes_05",
+        "text": "Tíng ton! Nhắm mắt lại. Không phải để ngủ.",
+        "audioFile": "eyes_05.wav"
+      },
+      {
+        "id": "eyes_06",
+        "text": "Tíng ton! Mắt đang chạy một trăm phần trăm CPU.",
+        "audioFile": "eyes_06.wav"
+      },
+      {
+        "id": "eyes_07",
+        "text": "Tíng ton! Nhìn ra cửa sổ đi. Thế giới vẫn còn đó.",
+        "audioFile": "eyes_07.wav"
+      },
+      {
+        "id": "eyes_08",
+        "text": "Tíng ton! Chớp mắt vài cái. Miễn phí mà.",
+        "audioFile": "eyes_08.wav"
+      }
+    ],
+    "stretch": [
+      {
+        "id": "stretch_01",
+        "text": "Tíng ton! Ông đang thành hình chữ C rồi.",
+        "audioFile": "stretch_01.wav"
+      },
+      {
+        "id": "stretch_02",
+        "text": "Tíng ton! Cột sống gửi lời chào.",
+        "audioFile": "stretch_02.wav"
+      },
+      {
+        "id": "stretch_03",
+        "text": "Tíng ton! Vươn vai đi. Không ai quay video đâu.",
+        "audioFile": "stretch_03.wav"
+      },
+      {
+        "id": "stretch_04",
+        "text": "Tíng ton! Cái cổ đang chạy phiên bản cũ. Cập nhật đi.",
+        "audioFile": "stretch_04.wav"
+      },
+      {
+        "id": "stretch_05",
+        "text": "Tíng ton! Xoay vai vài vòng. Deadline chờ được.",
+        "audioFile": "stretch_05.wav"
+      },
+      {
+        "id": "stretch_06",
+        "text": "Tíng ton! Lưng ông vừa mở ticket khiếu nại.",
+        "audioFile": "stretch_06.wav"
+      },
+      {
+        "id": "stretch_07",
+        "text": "Tíng ton! Duỗi người tí. Tư thế này không ai khen đâu.",
+        "audioFile": "stretch_07.wav"
+      }
+    ],
+    "breakTime": [
+      {
+        "id": "breakTime_01",
+        "text": "Tíng ton! Não lag rồi. Restart năm phút.",
+        "audioFile": "breakTime_01.wav"
+      },
+      {
+        "id": "breakTime_02",
+        "text": "Tíng ton! Nghỉ tí đi. Deadline chưa chạy mất đâu.",
+        "audioFile": "breakTime_02.wav"
+      },
+      {
+        "id": "breakTime_03",
+        "text": "Tíng ton! Đi pha cốc gì đó. Làm người bình thường năm phút.",
+        "audioFile": "breakTime_03.wav"
+      },
+      {
+        "id": "breakTime_04",
+        "text": "Tíng ton! Nhìn màn hình lâu hơn không làm ông giỏi hơn.",
+        "audioFile": "breakTime_04.wav"
+      },
+      {
+        "id": "breakTime_05",
+        "text": "Tíng ton! Bộ nhớ đầy rồi. Xả cache đi.",
+        "audioFile": "breakTime_05.wav"
+      },
+      {
+        "id": "breakTime_06",
+        "text": "Tíng ton! Nghỉ năm phút. Công ty vẫn đứng vững.",
+        "audioFile": "breakTime_06.wav"
+      },
+      {
+        "id": "breakTime_07",
+        "text": "Tíng ton! Đây là tín hiệu vũ trụ bảo ông nghỉ.",
+        "audioFile": "breakTime_07.wav"
+      }
+    ],
+    "startWork": [
+      {
+        "id": "startWork_01",
+        "text": "Tíng ton! Vào việc thôi. Tiền chưa tự kiếm đâu.",
+        "audioFile": "startWork_01.wav"
+      },
+      {
+        "id": "startWork_02",
+        "text": "Tíng ton! Hôm nay lại đi làm thuê cho tư bản.",
+        "audioFile": "startWork_02.wav"
+      },
+      {
+        "id": "startWork_03",
+        "text": "Tíng ton! Mở máy lên. Mail không tự trả lời đâu.",
+        "audioFile": "startWork_03.wav"
+      },
+      {
+        "id": "startWork_04",
+        "text": "Tíng ton! Một ngày mới, một đống task cũ.",
+        "audioFile": "startWork_04.wav"
+      },
+      {
+        "id": "startWork_05",
+        "text": "Tíng ton! Bắt đầu thôi. Làm sớm thì về sớm. Về lý thuyết.",
+        "audioFile": "startWork_05.wav"
+      },
+      {
+        "id": "startWork_06",
+        "text": "Tíng ton! Cà phê xong chưa? Vào việc nào.",
+        "audioFile": "startWork_06.wav"
+      }
+    ],
+    "lunch": [
+      {
+        "id": "lunch_01",
+        "text": "Tíng ton! Giờ ăn trưa. Cơm không tự bay vào miệng.",
+        "audioFile": "lunch_01.wav"
+      },
+      {
+        "id": "lunch_02",
+        "text": "Tíng ton! Đói thì code cũng bug. Đi ăn.",
+        "audioFile": "lunch_02.wav"
+      },
+      {
+        "id": "lunch_03",
+        "text": "Tíng ton! Ăn trước màn hình không tính là nghỉ trưa.",
+        "audioFile": "lunch_03.wav"
+      },
+      {
+        "id": "lunch_04",
+        "text": "Tíng ton! Cái bụng vừa gửi tin nhắn khẩn.",
+        "audioFile": "lunch_04.wav"
+      },
+      {
+        "id": "lunch_05",
+        "text": "Tíng ton! Nghỉ trưa là quyền lợi, không phải phần thưởng.",
+        "audioFile": "lunch_05.wav"
+      },
+      {
+        "id": "lunch_06",
+        "text": "Tíng ton! Đi ăn thôi. Tin nhắn để sau.",
+        "audioFile": "lunch_06.wav"
+      }
+    ],
+    "endWork": [
+      {
+        "id": "endWork_01",
+        "text": "Tíng ton! Hết giờ rồi. Công ty không phải nhà.",
+        "audioFile": "endWork_01.wav"
+      },
+      {
+        "id": "endWork_02",
+        "text": "Tíng ton! Logout đi chiến thần.",
+        "audioFile": "endWork_02.wav"
+      },
+      {
+        "id": "endWork_03",
+        "text": "Tíng ton! Về thôi. Việc còn đó, mai nó vẫn ở đó.",
+        "audioFile": "endWork_03.wav"
+      },
+      {
+        "id": "endWork_04",
+        "text": "Tíng ton! Hết ca. Phần còn lại để ông của ngày mai lo.",
+        "audioFile": "endWork_04.wav"
+      },
+      {
+        "id": "endWork_05",
+        "text": "Tíng ton! Tắt máy đi. Lương không tính theo giờ ngồi.",
+        "audioFile": "endWork_05.wav"
+      },
+      {
+        "id": "endWork_06",
+        "text": "Tíng ton! Gập laptop lại. Không ai trả tiền tăng ca tự nguyện.",
+        "audioFile": "endWork_06.wav"
+      }
+    ],
+    "generic": [
+      {
+        "id": "generic_01",
+        "text": "Tíng ton! Có việc nè. Đừng giả vờ quên.",
+        "audioFile": "generic_01.wav"
+      },
+      {
+        "id": "generic_02",
+        "text": "Tíng ton! Ông dặn tôi nhắc cái này đó.",
+        "audioFile": "generic_02.wav"
+      },
+      {
+        "id": "generic_03",
+        "text": "Tíng ton! Nhắc nhẹ thôi. Làm hay không là quyền của ông.",
+        "audioFile": "generic_03.wav"
+      },
+      {
+        "id": "generic_04",
+        "text": "Tíng ton! Tới giờ rồi nha.",
+        "audioFile": "generic_04.wav"
+      },
+      {
+        "id": "generic_05",
+        "text": "Tíng ton! Ông của quá khứ nhờ tôi nhắc ông.",
+        "audioFile": "generic_05.wav"
+      },
+      {
+        "id": "generic_06",
+        "text": "Tíng ton! Ê, cái việc đó đó.",
+        "audioFile": "generic_06.wav"
+      },
+      {
+        "id": "generic_07",
+        "text": "Tíng ton! Đến hẹn lại lên.",
+        "audioFile": "generic_07.wav"
+      }
+    ]
+  }
+}
