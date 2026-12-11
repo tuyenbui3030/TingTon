@@ -1,6 +1,8 @@
 import SwiftUI
 
 enum Theme {
+    static let accent: Color = Color.accentColor
+
     static func color(for category: VoiceCategory) -> Color {
         switch category {
         case .water: return .blue
