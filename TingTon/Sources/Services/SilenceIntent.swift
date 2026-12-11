@@ -13,7 +13,7 @@ struct SilenceRemindersIntent: AppIntent {
         await MainActor.run {
             AppModel.shared.silence(for: 3600)
         }
-        return .result(dialog: "Ok, im 1 tiếng. 🔕")
+        return .result(dialog: "Đã tạm im 1 tiếng.")
     }
 }
 

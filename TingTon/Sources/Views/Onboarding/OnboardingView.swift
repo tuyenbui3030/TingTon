@@ -13,11 +13,27 @@ struct OnboardingView: View {
         var id: String { category.rawValue }
     }
 
+    private struct Feature: Identifiable {
+        let symbol: String
+        let title: String
+        let body: String
+        var id: String { symbol }
+    }
+
     private let starters: [Starter] = [
         Starter(category: .water, time: TimeOfDay(hour: 10, minute: 0)),
         Starter(category: .walk, time: TimeOfDay(hour: 11, minute: 0)),
         Starter(category: .eyes, time: TimeOfDay(hour: 15, minute: 0)),
         Starter(category: .endWork, time: TimeOfDay(hour: 17, minute: 30))
+    ]
+
+    private let features: [Feature] = [
+        Feature(symbol: "waveform", title: "Nhắc bằng giọng nói",
+                body: "Đến giờ, tôi nói thẳng vào tai bạn. Ngắn, gọn, hơi cà khịa."),
+        Feature(symbol: "bell.slash", title: "Biết lúc nào nên im",
+                body: "Giờ yên tĩnh, đang họp, hay tạm im một lúc. Tôi tự biết điều."),
+        Feature(symbol: "lock", title: "Riêng tư tuyệt đối",
+                body: "Không tài khoản, không internet. Mọi thứ nằm trên máy của bạn.")
     ]
 
     var body: some View {
@@ -26,19 +42,9 @@ struct OnboardingView: View {
                 if page == 0 { welcomePage } else { startersPage }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .transition(.opacity)
-
-            HStack(spacing: 6) {
-                ForEach(0..<2, id: \.self) { i in
-                    Circle()
-                        .fill(i == page ? Theme.accent : Color(.tertiaryLabel))
-                        .frame(width: 7, height: 7)
-                }
-            }
-            .padding(.bottom, 12)
 
             Button(action: primaryAction) {
-                Text(page == 0 ? "Tiếp nào" : "Bật thông báo & bắt đầu")
+                Text(page == 0 ? "Tiếp tục" : "Bật thông báo và bắt đầu")
                     .font(.headline)
                     .frame(maxWidth: .infinity, minHeight: 28)
             }
@@ -47,89 +53,80 @@ struct OnboardingView: View {
             .disabled(isWorking)
             .accessibilityIdentifier(page == 0 ? "onboardingNextButton" : "onboardingStartButton")
             .padding(.horizontal, 24)
-            .padding(.bottom, 24)
+            .padding(.vertical, 16)
         }
-        .animation(.easeInOut(duration: 0.25), value: page)
         .background(Color(.systemGroupedBackground).ignoresSafeArea())
     }
 
     private var welcomePage: some View {
         ScrollView {
-            VStack(spacing: 20) {
-                Text("Tíng ton! 🛎️")
-                    .font(.system(size: 42, weight: .heavy, design: .rounded))
+            VStack(alignment: .leading, spacing: 32) {
+                Text("Chào mừng đến với Tíng Ton")
+                    .font(.largeTitle.bold())
                     .multilineTextAlignment(.center)
-                    .padding(.top, 48)
-                Text("“App không bảo người dùng phải sống thế nào. App chỉ nhắc họ những thứ họ muốn nhớ.”")
-                    .font(.title3)
-                    .italic()
-                    .multilineTextAlignment(.center)
-                    .foregroundColor(.secondary)
-                    .padding(.horizontal, 8)
-                VStack(alignment: .leading, spacing: 14) {
-                    bullet("🙅", "Không tài khoản")
-                    bullet("📵", "Không internet")
-                    bullet("📱", "Dữ liệu ở trên máy")
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 56)
+                    .padding(.bottom, 8)
+                ForEach(features) { f in
+                    HStack(alignment: .top, spacing: 16) {
+                        Image(systemName: f.symbol)
+                            .font(.system(size: 32))
+                            .foregroundColor(.accentColor)
+                            .frame(width: 44)
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(f.title).font(.headline)
+                            Text(f.body)
+                                .font(.subheadline)
+                                .foregroundColor(.secondary)
+                        }
+                    }
                 }
-                .padding(18)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(RoundedRectangle(cornerRadius: Theme.cornerRadius).fill(Theme.card))
             }
-            .padding(.horizontal, 24)
-        }
-    }
-
-    private func bullet(_ emoji: String, _ text: String) -> some View {
-        HStack(spacing: 12) {
-            Text(emoji).font(.title2)
-            Text(text).font(.headline)
+            .padding(.horizontal, 28)
         }
     }
 
     private var startersPage: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("Nhắc gì trước đây?")
-                    .font(.system(size: 32, weight: .heavy, design: .rounded))
-                    .padding(.top, 40)
-                Text("Chọn vài cái cho có vốn. Thêm, sửa, xoá lúc nào cũng được.")
-                    .foregroundColor(.secondary)
-                VStack(spacing: 10) {
+        VStack(spacing: 0) {
+            Text("Bắt đầu với vài nhắc nhở")
+                .font(.largeTitle.bold())
+                .multilineTextAlignment(.center)
+                .padding(.top, 56)
+                .padding(.horizontal, 24)
+            List {
+                Section {
                     ForEach(starters) { s in
                         let on = selected.contains(s.category)
                         Button {
                             Haptics.tap()
                             if on { selected.remove(s.category) } else { selected.insert(s.category) }
                         } label: {
-                            HStack(spacing: 12) {
-                                Text(s.category.emoji).font(.title2)
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(s.category.defaultTitle).font(.headline)
-                                    Text("\(s.time.formatted) · T2–T6")
-                                        .font(.subheadline)
-                                        .foregroundColor(.secondary)
+                            HStack {
+                                Label {
+                                    Text(s.category.defaultTitle).foregroundColor(.primary)
+                                } icon: {
+                                    Image(systemName: s.category.symbol)
+                                        .foregroundColor(Theme.color(for: s.category))
                                 }
                                 Spacer()
-                                Image(systemName: on ? "checkmark.circle.fill" : "circle")
-                                    .font(.title3)
-                                    .foregroundColor(on ? Theme.accent : Color(.tertiaryLabel))
+                                Text(s.time.formatted)
+                                    .monospacedDigit()
+                                    .foregroundColor(.secondary)
+                                Image(systemName: "checkmark")
+                                    .foregroundColor(.accentColor)
+                                    .opacity(on ? 1 : 0)
                             }
-                            .padding(14)
-                            .background(
-                                RoundedRectangle(cornerRadius: Theme.cornerRadius)
-                                    .fill(on ? Theme.accent.opacity(0.12) : Theme.card)
-                            )
+                            .contentShape(Rectangle())
                         }
-                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(on ? .isSelected : [])
                         .accessibilityIdentifier("starter_\(s.category.rawValue)")
                     }
+                } footer: {
+                    Text("Có thể đổi bất cứ lúc nào. Office Mode nằm trong menu Thêm ở màn hình chính.")
                 }
-                Text("🧑‍💻 Dân văn phòng? Trong app có Office Mode — tạo cả lịch nhắc trong vài giây.")
-                    .font(.footnote)
-                    .foregroundColor(.secondary)
-                    .padding(.top, 4)
             }
-            .padding(.horizontal, 24)
+            .listStyle(.insetGrouped)
         }
     }
 

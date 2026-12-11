@@ -29,7 +29,7 @@ final class NotificationPlannerTests: XCTestCase {
     private func daily(_ title: String = "A", hour: Int = 9, category: VoiceCategory = .generic,
                        mode: NotificationMode = .voice, sound: ReminderSound = .voicePack,
                        enabled: Bool = true) -> Reminder {
-        Reminder(title: title, emoji: "💧", category: category, time: TimeOfDay(hour: hour, minute: 0),
+        Reminder(title: title, category: category, time: TimeOfDay(hour: hour, minute: 0),
                  recurrence: .daily, notificationMode: mode, sound: sound, enabled: enabled)
     }
 
@@ -40,7 +40,7 @@ final class NotificationPlannerTests: XCTestCase {
     }
 
     func testMaxPendingCapKeepsEarliest() {
-        let r = Reminder(title: "Spam", emoji: "💧", time: TimeOfDay(hour: 9, minute: 0),
+        let r = Reminder(title: "Spam", time: TimeOfDay(hour: 9, minute: 0),
                          recurrence: .interval(minutes: 5, until: TimeOfDay(hour: 23, minute: 55), days: Set(Weekday.allCases)))
         let out = run([r], maxPending: 10)
         XCTAssertEqual(out.count, 10)
@@ -63,7 +63,7 @@ final class NotificationPlannerTests: XCTestCase {
         XCTAssertFalse(out[0].usesSystemDefaultSound)
         XCTAssertEqual(out[0].body, "Tíng ton! nước")
         XCTAssertEqual(out[0].lineID, "w1")
-        XCTAssertEqual(out[0].title, "💧 A")
+        XCTAssertEqual(out[0].title, "A")
         XCTAssertEqual(out[0].mode, .voice)
     }
 
@@ -112,7 +112,7 @@ final class NotificationPlannerTests: XCTestCase {
 
     func testSameTimeTiesSortedByTitle() {
         let out = run([daily("Zed"), daily("Abe")], horizon: 1)
-        XCTAssertEqual(out.map { $0.title }, ["💧 Abe", "💧 Zed"])
+        XCTAssertEqual(out.map { $0.title }, ["Abe", "Zed"])
     }
 
     func testTogglingReminderChangesPlan() {
@@ -128,7 +128,7 @@ final class NotificationPlannerTests: XCTestCase {
         var s = AppSettings()
         s.quietWindows = [QuietWindow(start: TimeOfDay(hour: 9, minute: 0), end: TimeOfDay(hour: 10, minute: 0))]
         s.quietPolicy = .skip
-        let r = Reminder(title: "X", emoji: "💧", time: TimeOfDay(hour: 9, minute: 0),
+        let r = Reminder(title: "X", time: TimeOfDay(hour: 9, minute: 0),
                          recurrence: .interval(minutes: 30, until: TimeOfDay(hour: 11, minute: 0), days: Set(Weekday.allCases)))
         let out = run([r], settings: s, maxPending: 2, horizon: 1)
         XCTAssertEqual(out.map { $0.fireDate }, [TestCal.monday(10), TestCal.monday(10, 30)])

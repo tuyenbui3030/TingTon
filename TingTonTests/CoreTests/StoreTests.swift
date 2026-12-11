@@ -4,7 +4,7 @@ import XCTest
 final class StoreTests: XCTestCase {
     private func reminder(_ title: String, hour: Int = 9) -> Reminder {
         // whole-second createdAt so ISO-8601 round trips exactly
-        Reminder(title: title, emoji: "💧", time: TimeOfDay(hour: hour, minute: 0),
+        Reminder(title: title, time: TimeOfDay(hour: hour, minute: 0),
                  createdAt: Date(timeIntervalSince1970: 1_800_000_000))
     }
 

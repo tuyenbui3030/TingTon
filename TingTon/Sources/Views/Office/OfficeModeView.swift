@@ -26,12 +26,20 @@ struct OfficeModeView: View {
                     form
                 }
             }
-            .navigationTitle("🧑‍💻 Office Mode")
+            .navigationTitle("Office Mode")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Huỷ") { dismiss() }
-                        .accessibilityIdentifier("officeCancelButton")
+                    if preview != nil {
+                        Button("Quay lại") {
+                            Haptics.tap()
+                            preview = nil
+                        }
+                        .accessibilityIdentifier("officeBackButton")
+                    } else {
+                        Button("Huỷ") { dismiss() }
+                            .accessibilityIdentifier("officeCancelButton")
+                    }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     if let items = preview {
@@ -62,43 +70,49 @@ struct OfficeModeView: View {
     private var form: some View {
         Form {
             Section("Giờ làm") {
-                DatePicker("Vào làm", selection: timeBinding($profile.workStart), displayedComponents: .hourAndMinute)
-                DatePicker("Tan làm", selection: timeBinding($profile.workEnd), displayedComponents: .hourAndMinute)
+                DatePicker("Bắt đầu", selection: timeBinding($profile.workStart), displayedComponents: .hourAndMinute)
+                DatePicker("Kết thúc", selection: timeBinding($profile.workEnd), displayedComponents: .hourAndMinute)
             }
             Section("Nghỉ trưa") {
-                DatePicker("Nghỉ trưa từ", selection: timeBinding($profile.lunchStart), displayedComponents: .hourAndMinute)
+                DatePicker("Từ", selection: timeBinding($profile.lunchStart), displayedComponents: .hourAndMinute)
                 DatePicker("Đến", selection: timeBinding($profile.lunchEnd), displayedComponents: .hourAndMinute)
             }
-            Section("Ngày làm việc") {
-                WeekdayChips(selection: $profile.days)
-                    .padding(.vertical, 4)
-            }
-            Section("Nhắc những gì?") {
-                ForEach(VoiceCategory.officeActivities) { cat in
-                    Toggle("\(cat.emoji) \(cat.defaultTitle)", isOn: activityBinding(cat))
-                        .accessibilityIdentifier("officeActivity_\(cat.rawValue)")
+            Section {
+                NavigationLink {
+                    WeekdayPickerView(selection: $profile.days, title: "Ngày")
+                } label: {
+                    HStack {
+                        Text("Ngày")
+                        Spacer()
+                        Text(Recurrence.weekly(days: profile.days).displayName)
+                            .foregroundColor(.secondary)
+                            .lineLimit(1)
+                    }
                 }
+                .accessibilityIdentifier("officeDaysRow")
             }
             Section {
+                ForEach(VoiceCategory.officeActivities) { cat in
+                    Toggle(isOn: activityBinding(cat)) {
+                        Label {
+                            Text(cat.defaultTitle)
+                        } icon: {
+                            Image(systemName: cat.symbol)
+                                .foregroundColor(Theme.color(for: cat))
+                        }
+                    }
+                    .accessibilityIdentifier("officeActivity_\(cat.rawValue)")
+                }
+            } header: {
+                Text("Nhắc")
+            } footer: {
                 if !isValid {
-                    Text("Giờ chưa hợp lý: phải là vào làm < nghỉ trưa từ < nghỉ trưa đến < tan làm.")
-                        .font(.footnote)
+                    Text("Giờ chưa hợp lý: bắt đầu phải trước nghỉ trưa, nghỉ trưa phải trước kết thúc.")
                         .foregroundColor(.red)
                 } else if profile.days.isEmpty {
                     Text("Chọn ít nhất một ngày làm việc.")
-                        .font(.footnote)
                         .foregroundColor(.red)
                 }
-                Button {
-                    Haptics.tap()
-                    preview = OfficeRoutineGenerator.generate(from: profile)
-                } label: {
-                    Text("Tạo lịch")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                }
-                .disabled(!canGenerate)
-                .accessibilityIdentifier("officeGenerateFormButton")
             }
         }
     }
@@ -120,48 +134,34 @@ struct OfficeModeView: View {
             Section {
                 ForEach(items) { r in
                     HStack(spacing: 10) {
-                        Text(r.displayTitle)
-                            .lineLimit(2)
+                        Label {
+                            Text(r.title).lineLimit(2)
+                        } icon: {
+                            Image(systemName: r.symbol)
+                                .foregroundColor(Theme.color(for: r.category))
+                        }
                         Spacer(minLength: 4)
                         DatePicker("", selection: previewTimeBinding(r.id), displayedComponents: .hourAndMinute)
                             .labelsHidden()
-                        Button {
+                    }
+                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                        Button(role: .destructive) {
                             Haptics.tap()
                             preview?.removeAll { $0.id == r.id }
                         } label: {
-                            Image(systemName: "minus.circle.fill")
-                                .foregroundColor(.red)
+                            Label("Bỏ", systemImage: "trash")
                         }
-                        .buttonStyle(.borderless)
-                        .accessibilityLabel("Bỏ \(r.title)")
                     }
                 }
-            } header: {
-                Text("Xem trước · sửa giờ hoặc bỏ bớt tuỳ ông")
             } footer: {
                 if items.isEmpty {
-                    Text("Bỏ hết rồi. Quay lại tạo lịch khác nhé.")
+                    Text("Đã bỏ hết. Quay lại để tạo lịch khác.")
+                } else {
+                    Text("Chỉnh giờ hoặc vuốt để bỏ bớt.")
                 }
-            }
-            Section {
-                Button {
-                    save(items)
-                } label: {
-                    Text("Thêm \(items.count) nhắc nhở")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                }
-                .disabled(items.isEmpty)
-                .accessibilityIdentifier("officeSaveListButton")
-                Button {
-                    Haptics.tap()
-                    preview = nil
-                } label: {
-                    Text("← Sửa lại giờ").frame(maxWidth: .infinity)
-                }
-                .accessibilityIdentifier("officeBackButton")
             }
         }
+        .listStyle(.insetGrouped)
         .accessibilityIdentifier("officePreviewList")
     }
 

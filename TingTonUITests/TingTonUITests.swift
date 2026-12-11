@@ -16,23 +16,26 @@ final class TingTonUITests: XCTestCase {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
 
+    /// Drags from the lower part of the screen so the wheel time picker is not touched.
     private func scrollUntilVisible(_ el: XCUIElement, maxSwipes: Int = 8) {
         var n = 0
         while !(el.exists && el.isHittable) && n < maxSwipes {
-            app.swipeUp()
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85))
+            let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))
+            from.press(forDuration: 0.1, thenDragTo: to)
             n += 1
         }
     }
 
     private func createReminder(title: String) {
-        let add = app.buttons["addReminderButton"].exists ? app.buttons["addReminderButton"] : app.buttons["emptyStateAddButton"]
+        let add = app.buttons["addReminderButton"].firstMatch
         XCTAssertTrue(add.waitForExistence(timeout: 5))
         add.tap()
         let field = app.textFields["titleField"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
         field.typeText(title)
-        let save = app.buttons["saveButton"]
+        let save = app.buttons["saveButton"].firstMatch
         XCTAssertTrue(save.waitForExistence(timeout: 5))
         save.tap()
         XCTAssertTrue(element("reminderRow_\(title)").waitForExistence(timeout: 5))
@@ -54,7 +57,7 @@ final class TingTonUITests: XCTestCase {
         field.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
         field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: "Review PR".count))
         field.typeText("Deploy")
-        app.buttons["saveButton"].tap()
+        app.buttons["saveButton"].firstMatch.tap()
 
         XCTAssertTrue(element("reminderRow_Deploy").waitForExistence(timeout: 5))
         XCTAssertFalse(element("reminderRow_Review PR").exists)
@@ -65,7 +68,7 @@ final class TingTonUITests: XCTestCase {
         element("reminderRow_Review PR").tap()
 
         XCTAssertTrue(app.textFields["titleField"].waitForExistence(timeout: 5))
-        let delete = app.buttons["deleteButton"]
+        let delete = app.buttons["deleteButton"].firstMatch
         scrollUntilVisible(delete)
         XCTAssertTrue(delete.waitForExistence(timeout: 5))
         delete.tap()
@@ -100,15 +103,28 @@ final class TingTonUITests: XCTestCase {
     }
 
     func testCreateOfficeModeRoutine() throws {
-        let officeButton = app.buttons["officeModeButton"].exists ? app.buttons["officeModeButton"] : app.buttons["emptyStateOfficeButton"]
-        XCTAssertTrue(officeButton.waitForExistence(timeout: 5))
-        officeButton.tap()
+        let emptyOffice = app.buttons["emptyStateOfficeButton"].firstMatch
+        if emptyOffice.waitForExistence(timeout: 5) {
+            emptyOffice.tap()
+        } else {
+            let menu = app.buttons["moreMenu"].firstMatch
+            XCTAssertTrue(menu.waitForExistence(timeout: 5))
+            menu.tap()
+            let byId = app.buttons["officeModeButton"].firstMatch
+            let byLabel = app.buttons["Office Mode…"].firstMatch
+            if byId.waitForExistence(timeout: 3) {
+                byId.tap()
+            } else {
+                XCTAssertTrue(byLabel.waitForExistence(timeout: 3))
+                byLabel.tap()
+            }
+        }
 
-        let generate = app.buttons["officeGenerateButton"]
+        let generate = app.buttons["officeGenerateButton"].firstMatch
         XCTAssertTrue(generate.waitForExistence(timeout: 5))
         generate.tap()
 
-        let save = app.buttons["officeSaveButton"]
+        let save = app.buttons["officeSaveButton"].firstMatch
         XCTAssertTrue(save.waitForExistence(timeout: 5))
         save.tap()
 

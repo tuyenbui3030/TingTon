@@ -7,11 +7,13 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
     /// Registers the reminder category with its two quick actions.
     static func registerCategories() {
         let silence = UNNotificationAction(identifier: NotificationIDs.actionSilence1h,
-                                           title: "🔕 Im 1 tiếng",
-                                           options: [])
+                                           title: "Im 1 tiếng",
+                                           options: [],
+                                           icon: UNNotificationActionIcon(systemImageName: "bell.slash"))
         let snooze = UNNotificationAction(identifier: NotificationIDs.actionSnooze10,
-                                          title: "⏰ 10 phút nữa",
-                                          options: [])
+                                          title: "Nhắc lại sau 10 phút",
+                                          options: [],
+                                          icon: UNNotificationActionIcon(systemImageName: "clock.arrow.circlepath"))
         let category = UNNotificationCategory(identifier: NotificationIDs.categoryReminder,
                                               actions: [silence, snooze],
                                               intentIdentifiers: [],

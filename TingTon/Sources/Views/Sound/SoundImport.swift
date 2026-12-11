@@ -39,7 +39,7 @@ private struct SoundImportModifier: ViewModifier {
                 Button("Nhập") { performImport() }
                 Button("Huỷ", role: .cancel) { pendingURL = nil }
             }
-            .alert("Ôi, hỏng rồi", isPresented: $showError) {
+            .alert("Không nhập được", isPresented: $showError) {
                 Button("OK", role: .cancel) {}
             } message: {
                 Text(errorMessage)

@@ -11,35 +11,39 @@ struct AboutView: View {
     var body: some View {
         List {
             Section {
-                VStack(spacing: 8) {
-                    Text("🛎️").font(.system(size: 56))
-                    Text("Tíng Ton").font(.title.bold())
-                    Text("Phiên bản \(versionText)")
-                        .font(.footnote)
-                        .foregroundColor(.secondary)
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
+                LabeledContent("Phiên bản", value: versionText)
             }
             Section {
-                Text("“App không bảo người dùng phải sống thế nào. App chỉ nhắc họ những thứ họ muốn nhớ.”")
-                    .italic()
+                Text("Tíng Ton không bảo bạn phải sống thế nào. Nó chỉ nhắc những thứ bạn muốn nhớ.")
             } header: {
                 Text("Triết lý")
             }
             Section {
-                Text("Không tài khoản. Không internet. Không phân tích. Dữ liệu ở trên máy của bạn và ở lại đó.")
-            } header: {
-                Text("Quyền riêng tư")
-            }
-            Section {
-                Text("Giọng đọc mặc định tạo bằng VieNeu-TTS (Apache-2.0).")
-                Text("Làm bằng SwiftUI, không thư viện bên thứ ba.")
+                Text("Giọng đọc mặc định được tạo bằng VieNeu-TTS (Apache-2.0).")
+                Text("Làm bằng SwiftUI, không dùng thư viện bên thứ ba.")
             } header: {
                 Text("Ghi công")
             }
         }
+        .listStyle(.insetGrouped)
         .navigationTitle("Giới thiệu")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+struct PrivacyView: View {
+    var body: some View {
+        List {
+            Section {
+                Text("Không tài khoản.")
+                Text("Không dùng internet.")
+                Text("Không phân tích, không quảng cáo.")
+            } footer: {
+                Text("Nhắc nhở, âm thanh và cài đặt chỉ nằm trên máy của bạn và ở lại đó. Micro chỉ dùng khi bạn tự ghi âm. Lịch chỉ được đọc khi bạn bật Tự im khi đang họp.")
+            }
+        }
+        .listStyle(.insetGrouped)
+        .navigationTitle("Quyền riêng tư")
         .navigationBarTitleDisplayMode(.inline)
     }
 }

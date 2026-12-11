@@ -14,7 +14,7 @@ struct CustomSoundsView: View {
         List {
             Section {
                 if soundStore.sounds.isEmpty {
-                    Text("Chưa có âm thanh nào. Ghi âm giọng mình hoặc nhập từ Files đi.")
+                    Text("Chưa có âm thanh nào.")
                         .foregroundColor(.secondary)
                 }
                 ForEach(soundStore.sounds) { sound in
@@ -27,32 +27,26 @@ struct CustomSoundsView: View {
                             } label: {
                                 Label("Xoá", systemImage: "trash")
                             }
+                        }
+                        .contextMenu {
                             Button {
                                 renameText = sound.name
                                 renaming = sound
                             } label: {
                                 Label("Đổi tên", systemImage: "pencil")
                             }
-                            .tint(.blue)
                         }
                 }
             }
 
             Section {
-                Button {
-                    showRecorder = true
-                } label: {
-                    Label("🎙️ Ghi âm", systemImage: "mic")
-                }
-                Button {
-                    showImporter = true
-                } label: {
-                    Label("📁 Nhập từ Files", systemImage: "folder")
-                }
+                Button("Ghi âm mới…") { showRecorder = true }
+                Button("Nhập từ Tệp…") { showImporter = true }
             } footer: {
                 Text("Âm thanh được cắt còn 10 giây và chỉ lưu trên máy.")
             }
         }
+        .listStyle(.insetGrouped)
         .navigationTitle("Âm thanh của bạn")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showRecorder) {
@@ -60,7 +54,7 @@ struct CustomSoundsView: View {
         }
         .soundImporter(isPresented: $showImporter) { _ in Haptics.success() }
         .alert("Đổi tên", isPresented: renameBinding) {
-            TextField("Tên âm thanh", text: $renameText)
+            TextField("Tên", text: $renameText)
             Button("Lưu") {
                 let name = renameText.trimmingCharacters(in: .whitespacesAndNewlines)
                 if let sound = renaming, !name.isEmpty {
@@ -81,13 +75,11 @@ struct CustomSoundsView: View {
         let id = sound.id.uuidString
         let isPlaying = audioPlayer.playingID == id
         return HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(sound.name).font(.headline)
-                Text(SoundFormat.duration(sound.duration))
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
+            Text(sound.name)
             Spacer()
+            Text(SoundFormat.duration(sound.duration))
+                .foregroundColor(.secondary)
+                .monospacedDigit()
             Button {
                 if isPlaying {
                     audioPlayer.stop()
@@ -96,11 +88,12 @@ struct CustomSoundsView: View {
                     audioPlayer.play(fileName: sound.fileName, id: id)
                 }
             } label: {
-                Image(systemName: isPlaying ? "stop.circle.fill" : "play.circle.fill")
+                Image(systemName: isPlaying ? "stop.circle" : "play.circle")
                     .font(.title2)
-                    .foregroundColor(Theme.accent)
+                    .foregroundColor(.accentColor)
             }
             .buttonStyle(.borderless)
+            .accessibilityLabel(isPlaying ? "Dừng" : "Nghe")
         }
     }
 }

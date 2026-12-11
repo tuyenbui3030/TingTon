@@ -109,7 +109,7 @@ final class NotificationScheduler: NotificationScheduling {
         let mode = effective?.mode ?? .quiet
         let sound = Self.resolveSound(mode: mode, sound: reminder.sound, line: line, customSounds: snap.sounds)
 
-        let content = Self.makeContent(title: reminder.displayTitle,
+        let content = Self.makeContent(title: reminder.title,
                                        body: line?.text ?? "Tíng ton! \(reminder.title)",
                                        reminderID: reminder.id,
                                        lineID: line?.id,
@@ -134,7 +134,7 @@ final class NotificationScheduler: NotificationScheduling {
         let line = lines.filter { $0.audioFile != nil }.randomElement() ?? lines.randomElement()
 
         let current = now()
-        let content = Self.makeContent(title: "🛎️ Tíng ton!",
+        let content = Self.makeContent(title: "Tíng Ton",
                                        body: line?.text ?? "Tíng ton! Thử thôi mà.",
                                        reminderID: nil,
                                        lineID: line?.id,

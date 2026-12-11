@@ -5,17 +5,18 @@ enum VoiceCategory: String, Codable, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var emoji: String {
+    /// SF Symbol name.
+    var symbol: String {
         switch self {
-        case .water: return "💧"
-        case .walk: return "🚶"
-        case .eyes: return "👀"
-        case .stretch: return "🧘"
-        case .breakTime: return "☕"
-        case .startWork: return "🧑‍💻"
-        case .lunch: return "🍜"
-        case .endWork: return "🏁"
-        case .generic: return "🛎️"
+        case .water: return "drop.fill"
+        case .walk: return "figure.walk"
+        case .eyes: return "eye"
+        case .stretch: return "figure.flexibility"
+        case .breakTime: return "cup.and.saucer.fill"
+        case .startWork: return "laptopcomputer"
+        case .lunch: return "fork.knife"
+        case .endWork: return "flag.checkered"
+        case .generic: return "bell.fill"
         }
     }
 

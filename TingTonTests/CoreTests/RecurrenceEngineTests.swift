@@ -6,7 +6,7 @@ final class RecurrenceEngineTests: XCTestCase {
     private let nine = TimeOfDay(hour: 9, minute: 0)
 
     private func reminder(_ recurrence: Recurrence, time: TimeOfDay? = nil) -> Reminder {
-        Reminder(title: "T", emoji: "💧", time: time ?? nine, recurrence: recurrence)
+        Reminder(title: "T", time: time ?? nine, recurrence: recurrence)
     }
 
     func testFixtureIsMonday() {

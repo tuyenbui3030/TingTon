@@ -7,7 +7,7 @@ struct ReminderEditorView: View {
     private let original: Reminder?
 
     @State private var title: String
-    @State private var emoji: String
+    @State private var symbol: String
     @State private var category: VoiceCategory
     @State private var time: TimeOfDay
     @State private var repeatDraft: RecurrenceDraft
@@ -15,14 +15,13 @@ struct ReminderEditorView: View {
     @State private var sound: ReminderSound
     @State private var enabled: Bool
 
-    @State private var showEmojiPicker = false
     @State private var showDeleteConfirm = false
 
     init(reminder: Reminder?) {
         self.original = reminder
         if let r = reminder {
             _title = State(initialValue: r.title)
-            _emoji = State(initialValue: r.emoji)
+            _symbol = State(initialValue: r.symbol)
             _category = State(initialValue: r.category)
             _time = State(initialValue: r.time)
             _repeatDraft = State(initialValue: RecurrenceDraft(from: r.recurrence))
@@ -34,7 +33,7 @@ struct ReminderEditorView: View {
             var t = TimeOfDay(date: next)
             t.minute = 0
             _title = State(initialValue: "")
-            _emoji = State(initialValue: "🔔")
+            _symbol = State(initialValue: "bell.fill")
             _category = State(initialValue: .generic)
             _time = State(initialValue: t)
             _repeatDraft = State(initialValue: RecurrenceDraft())
@@ -50,15 +49,43 @@ struct ReminderEditorView: View {
     var body: some View {
         NavigationStack {
             Form {
-                whatSection
-                Section("Khi nào?") {
+                Section {
                     DatePicker("Giờ", selection: timeBinding($time), displayedComponents: .hourAndMinute)
+                        .datePickerStyle(.wheel)
+                        .labelsHidden()
+                        .frame(maxWidth: .infinity, alignment: .center)
                         .accessibilityIdentifier("timePicker")
                 }
-                Section("Lặp lại") {
-                    RecurrenceEditor(draft: $repeatDraft)
+
+                Section {
+                    TextField("Tên", text: $title)
+                        .accessibilityIdentifier("titleField")
+                    NavigationLink {
+                        RepeatPickerView(draft: $repeatDraft)
+                    } label: {
+                        HStack {
+                            Text("Lặp lại")
+                            Spacer()
+                            Text(repeatDraft.recurrence.displayName)
+                                .foregroundColor(.secondary)
+                                .lineLimit(1)
+                        }
+                    }
+                    .accessibilityIdentifier("repeatPicker")
+                    NavigationLink {
+                        SymbolPickerView(selection: $symbol)
+                    } label: {
+                        HStack {
+                            Text("Biểu tượng")
+                            Spacer()
+                            Image(systemName: symbol)
+                                .foregroundColor(Theme.color(for: category))
+                        }
+                    }
+                    .accessibilityIdentifier("symbolRow")
                 }
-                Section("Âm thanh") {
+
+                Section {
                     NavigationLink {
                         SoundPickerView(selection: $sound, category: category)
                     } label: {
@@ -71,37 +98,54 @@ struct ReminderEditorView: View {
                         }
                     }
                     .accessibilityIdentifier("soundRow")
-                    Button {
+                    Button("Nghe thử") {
                         Haptics.tap()
                         model.preview(sound: sound, category: category)
-                    } label: {
-                        Text("▶︎ Nghe thử")
                     }
                     .accessibilityIdentifier("previewButton")
                 }
+
                 Section {
                     Picker("Chế độ", selection: $mode) {
                         ForEach(NotificationMode.allCases) { m in
-                            Text(m.emoji).tag(m)
+                            Label(m.title, systemImage: m.symbol).tag(m)
                         }
                     }
-                    .pickerStyle(.segmented)
+                    .pickerStyle(.menu)
                     .accessibilityIdentifier("modePicker")
-                } header: {
-                    Text("Chế độ")
                 } footer: {
-                    Text("\(mode.title) — \(mode.subtitle)")
+                    Text(mode.subtitle)
                 }
+
+                if !isEditing {
+                    Section("Mẫu có sẵn") {
+                        ForEach(VoiceCategory.presets) { preset in
+                            Button {
+                                Haptics.tap()
+                                category = preset
+                                title = preset.defaultTitle
+                                symbol = preset.symbol
+                            } label: {
+                                Label {
+                                    Text(preset.defaultTitle).foregroundColor(.primary)
+                                } icon: {
+                                    Image(systemName: preset.symbol)
+                                        .foregroundColor(Theme.color(for: preset))
+                                }
+                            }
+                            .accessibilityIdentifier("presetChip_\(preset.rawValue)")
+                        }
+                    }
+                }
+
                 if isEditing {
                     Section {
                         Toggle("Đang bật", isOn: $enabled)
                             .accessibilityIdentifier("enabledToggle")
                     }
                     Section {
-                        Button(role: .destructive) {
+                        Button("Xoá nhắc nhở", role: .destructive) {
                             showDeleteConfirm = true
-                        } label: {
-                            Text("Xoá nhắc nhở").frame(maxWidth: .infinity)
                         }
                         .accessibilityIdentifier("deleteButton")
                     }
@@ -120,67 +164,19 @@ struct ReminderEditorView: View {
                         .accessibilityIdentifier("saveButton")
                 }
             }
-            .confirmationDialog("Xoá thật hả?", isPresented: $showDeleteConfirm, titleVisibility: .visible) {
+            .confirmationDialog("Xoá nhắc nhở này?", isPresented: $showDeleteConfirm, titleVisibility: .visible) {
                 Button("Xoá", role: .destructive) { delete() }
                     .accessibilityIdentifier("confirmDeleteButton")
-                Button("Thôi", role: .cancel) {}
-            }
-            .sheet(isPresented: $showEmojiPicker) {
-                EmojiPicker(selection: $emoji)
-                    .presentationDetents([.medium])
-            }
-        }
-    }
-
-    private var whatSection: some View {
-        Section("Nhắc gì?") {
-            HStack(spacing: 10) {
-                Button {
-                    Haptics.tap()
-                    showEmojiPicker = true
-                } label: {
-                    Text(emoji)
-                        .font(.title2)
-                        .frame(width: 44, height: 44)
-                        .background(RoundedRectangle(cornerRadius: 12).fill(Color(.tertiarySystemFill)))
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Chọn emoji")
-                .accessibilityIdentifier("emojiButton")
-                TextField("Ví dụ: Uống thuốc", text: $title)
-                    .accessibilityIdentifier("titleField")
-            }
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(VoiceCategory.presets) { preset in
-                        let on = category == preset
-                        Button {
-                            Haptics.tap()
-                            category = preset
-                            title = preset.defaultTitle
-                            emoji = preset.emoji
-                        } label: {
-                            Text("\(preset.emoji) \(preset.defaultTitle)")
-                                .font(.subheadline)
-                                .foregroundColor(on ? .white : .primary)
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 7)
-                                .background(Capsule().fill(on ? Theme.accent : Color(.tertiarySystemFill)))
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("presetChip_\(preset.rawValue)")
-                    }
-                }
-                .padding(.vertical, 2)
+                Button("Huỷ", role: .cancel) {}
             }
         }
     }
 
     private func save() {
         guard !trimmedTitle.isEmpty else { return }
-        var r = original ?? Reminder(title: trimmedTitle, emoji: emoji, time: time)
+        var r = original ?? Reminder(title: trimmedTitle, symbol: symbol, category: category, time: time)
         r.title = trimmedTitle
-        r.emoji = emoji
+        r.symbol = symbol
         r.category = category
         r.time = time
         r.recurrence = repeatDraft.recurrence

@@ -21,18 +21,21 @@ struct RecordSoundView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 24) {
-                Spacer(minLength: 0)
+            VStack(spacing: 0) {
                 if recorder.permissionDenied {
                     deniedView
                 } else {
-                    recordButton
-                    meter
-                    Text(statusText)
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
-                    if recorder.lastRecordingURL != nil && !recorder.isRecording {
-                        playbackAndName
+                    recorderArea
+                    if hasRecording {
+                        Form {
+                            Section {
+                                playbackRow
+                                TextField("Tên", text: $name)
+                            }
+                        }
+                        .frame(maxHeight: 190)
+                    } else {
+                        Spacer(minLength: 0)
                     }
                 }
                 if let errorMessage {
@@ -40,11 +43,11 @@ struct RecordSoundView: View {
                         .font(.footnote)
                         .foregroundColor(.red)
                         .multilineTextAlignment(.center)
+                        .padding()
                 }
-                Spacer(minLength: 0)
             }
-            .padding()
-            .navigationTitle("Ghi âm")
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Ghi âm mới")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -64,85 +67,90 @@ struct RecordSoundView: View {
         }
     }
 
-    private var canSave: Bool {
-        recorder.lastRecordingURL != nil && !recorder.isRecording && !isSaving
+    private var hasRecording: Bool {
+        recorder.lastRecordingURL != nil && !recorder.isRecording
     }
 
-    private var statusText: String {
-        if recorder.isRecording {
-            return "Đang nghe… \(SoundFormat.duration(recorder.elapsed)) / \(Int(AudioRecorder.maxDuration)) giây"
-        }
-        if recorder.lastRecordingURL != nil {
-            return "Xong rồi. Nghe lại rồi đặt tên nhé."
-        }
-        return "Bấm để ghi, tối đa \(Int(AudioRecorder.maxDuration)) giây."
+    private var canSave: Bool {
+        hasRecording && !isSaving
     }
 
     // MARK: Pieces
 
+    private var recorderArea: some View {
+        VStack(spacing: 20) {
+            Text(timerText)
+                .font(.system(size: 56, weight: .light))
+                .monospacedDigit()
+            ProgressView(value: Double(max(0, min(1, recorder.isRecording ? recorder.level : 0))))
+                .tint(.red)
+                .padding(.horizontal, 40)
+            Text("Tối đa \(Int(AudioRecorder.maxDuration)) giây")
+                .font(.footnote)
+                .foregroundColor(.secondary)
+            recordButton
+        }
+        .padding(.vertical, 32)
+        .frame(maxWidth: .infinity)
+    }
+
+    /// "0:03,2"
+    private var timerText: String {
+        let t = max(0, recorder.elapsed)
+        let minutes = Int(t) / 60
+        let seconds = Int(t) % 60
+        let tenths = Int((t - floor(t)) * 10)
+        return String(format: "%d:%02d,%d", minutes, seconds, tenths)
+    }
+
     private var recordButton: some View {
-        let progress = min(1, recorder.elapsed / AudioRecorder.maxDuration)
-        return Button {
+        Button {
             toggleRecording()
         } label: {
             ZStack {
                 Circle()
-                    .stroke(Color.secondary.opacity(0.2), lineWidth: 8)
-                Circle()
-                    .trim(from: 0, to: CGFloat(progress))
-                    .stroke(Theme.accent, style: StrokeStyle(lineWidth: 8, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                RoundedRectangle(cornerRadius: recorder.isRecording ? 8 : 40)
-                    .fill(Theme.accent)
-                    .frame(width: recorder.isRecording ? 40 : 80, height: recorder.isRecording ? 40 : 80)
+                    .stroke(Color(.label), lineWidth: 3)
+                    .frame(width: 72, height: 72)
+                RoundedRectangle(cornerRadius: recorder.isRecording ? 6 : 28)
+                    .fill(Color.red)
+                    .frame(width: recorder.isRecording ? 28 : 56, height: recorder.isRecording ? 28 : 56)
             }
-            .frame(width: 140, height: 140)
             .animation(.easeInOut(duration: 0.2), value: recorder.isRecording)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(recorder.isRecording ? "Dừng ghi" : "Bắt đầu ghi")
     }
 
-    private var meter: some View {
-        GeometryReader { geo in
-            ZStack(alignment: .leading) {
-                Capsule().fill(Color.secondary.opacity(0.2))
-                Capsule()
-                    .fill(Theme.accent)
-                    .frame(width: geo.size.width * CGFloat(max(0, min(1, recorder.isRecording ? recorder.level : 0))))
-                    .animation(.linear(duration: 0.1), value: recorder.level)
+    private var playbackRow: some View {
+        let isPlaying = audioPlayer.playingID == playbackID
+        return Button {
+            if isPlaying {
+                audioPlayer.stop()
+            } else if let url = recorder.lastRecordingURL {
+                audioPlayer.play(url: url, id: playbackID)
             }
-        }
-        .frame(width: 200, height: 8)
-    }
-
-    private var playbackAndName: some View {
-        VStack(spacing: 16) {
-            let isPlaying = audioPlayer.playingID == playbackID
-            Button {
-                if isPlaying {
-                    audioPlayer.stop()
-                } else if let url = recorder.lastRecordingURL {
-                    audioPlayer.play(url: url, id: playbackID)
-                }
-            } label: {
-                Label(isPlaying ? "Dừng" : "Nghe lại", systemImage: isPlaying ? "stop.fill" : "play.fill")
-            }
-            .buttonStyle(.bordered)
-
-            TextField("Giọng của tôi", text: $name)
-                .textFieldStyle(.roundedBorder)
+        } label: {
+            Label(isPlaying ? "Dừng" : "Nghe lại", systemImage: isPlaying ? "stop.fill" : "play.fill")
         }
     }
 
     private var deniedView: some View {
         VStack(spacing: 12) {
-            Text("🎙️").font(.system(size: 48))
-            Text("Tôi chưa được nghe. Cho phép micro trong Cài đặt iOS thì mới ghi được nhé.")
+            Spacer()
+            Image(systemName: "mic.slash")
+                .font(.system(size: 48))
+                .foregroundColor(.secondary)
+            Text("Chưa có quyền dùng micro")
+                .font(.headline)
+            Text("Cho phép micro trong Cài đặt của iOS để ghi âm.")
+                .font(.subheadline)
+                .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
             Button("Mở Cài đặt") { SettingsView.openSystemSettings() }
                 .buttonStyle(.borderedProminent)
+            Spacer()
         }
+        .padding()
     }
 
     // MARK: Actions

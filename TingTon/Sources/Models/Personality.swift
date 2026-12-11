@@ -5,13 +5,14 @@ enum Personality: String, Codable, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var emoji: String {
+    /// SF Symbol name.
+    var symbol: String {
         switch self {
-        case .friend: return "😏"
-        case .chill: return "🙂"
-        case .roast: return "🔥"
-        case .robot: return "🤖"
-        case .corporate: return "👔"
+        case .friend: return "person.2.fill"
+        case .chill: return "leaf.fill"
+        case .roast: return "flame.fill"
+        case .robot: return "cpu"
+        case .corporate: return "briefcase.fill"
         }
     }
 

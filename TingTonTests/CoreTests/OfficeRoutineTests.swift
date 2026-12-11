@@ -61,7 +61,7 @@ final class OfficeRoutineTests: XCTestCase {
             XCTAssertEqual(r.recurrence, .weekly(days: [.monday, .wednesday]))
             XCTAssertEqual(r.notificationMode, .voice)
             XCTAssertEqual(r.sound, .voicePack)
-            XCTAssertEqual(r.emoji, r.category.emoji)
+            XCTAssertEqual(r.symbol, r.category.symbol)
             XCTAssertEqual(r.title, r.category.defaultTitle)
             XCTAssertTrue(r.enabled)
         }

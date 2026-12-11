@@ -11,71 +11,62 @@ struct PersonalityView: View {
         List {
             Section {
                 ForEach(Personality.allCases) { personality in
-                    personalityCard(personality)
+                    personalityRow(personality)
                 }
             } header: {
-                Text("Chọn tính cách")
+                Text("Tính cách")
             } footer: {
-                Text("Mấy giọng khác đang luyện thoại, sắp có.")
+                Text("Các giọng khác đang được luyện thoại.")
             }
 
-            Section {
-                ForEach(categories) { category in
-                    DisclosureGroup {
-                        ForEach(model.voicePack.lines(for: category)) { line in
-                            lineRow(line)
-                        }
-                    } label: {
-                        Text("\(category.emoji) \(category.defaultTitle)")
+            ForEach(categories) { category in
+                Section {
+                    ForEach(model.voicePack.lines(for: category)) { line in
+                        lineRow(line)
                     }
+                } header: {
+                    Text(category.defaultTitle)
                 }
-            } header: {
-                Text("Nghe thử từng câu")
             }
         }
-        .navigationTitle("Giọng & tính cách")
+        .listStyle(.insetGrouped)
+        .navigationTitle("Giọng nói")
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear { audioPlayer.stop() }
     }
 
-    private func personalityCard(_ personality: Personality) -> some View {
+    private func personalityRow(_ personality: Personality) -> some View {
         let selected = settingsStore.settings.personality == personality
         return Button {
             guard personality.isAvailable else { return }
             Haptics.tap()
             model.updateSettings { $0.personality = personality }
         } label: {
-            HStack(spacing: 12) {
-                Text(personality.emoji).font(.largeTitle)
+            HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(personality.name).font(.headline)
+                    Text(personality.name)
                     Text(personality.tagline)
                         .font(.footnote)
                         .foregroundColor(.secondary)
                 }
                 Spacer()
                 if !personality.isAvailable {
-                    Text("Sắp có")
-                        .font(.caption.bold())
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(Capsule().fill(Color.secondary.opacity(0.2)))
+                    Text("Sắp có").foregroundColor(.secondary)
                 } else if selected {
-                    Image(systemName: "checkmark.circle.fill")
-                        .foregroundColor(Theme.accent)
+                    Image(systemName: "checkmark").foregroundColor(.accentColor)
                 }
             }
             .contentShape(Rectangle())
-            .opacity(personality.isAvailable ? 1 : 0.5)
         }
         .buttonStyle(.plain)
+        .foregroundColor(personality.isAvailable ? .primary : .secondary)
         .disabled(!personality.isAvailable)
     }
 
     private func lineRow(_ line: VoiceLine) -> some View {
         let isPlaying = audioPlayer.playingID == line.id
-        return HStack(spacing: 10) {
-            Text(line.text).font(.subheadline)
+        return HStack(spacing: 12) {
+            Text(line.text).font(.body)
             Spacer()
             if let file = line.audioFile {
                 Button {
@@ -86,14 +77,12 @@ struct PersonalityView: View {
                         audioPlayer.play(fileName: file, id: line.id)
                     }
                 } label: {
-                    Image(systemName: isPlaying ? "stop.circle.fill" : "play.circle.fill")
+                    Image(systemName: isPlaying ? "stop.circle" : "play.circle")
                         .font(.title2)
-                        .foregroundColor(Theme.accent)
+                        .foregroundColor(.accentColor)
                 }
                 .buttonStyle(.borderless)
-            } else {
-                Image(systemName: "speaker.slash")
-                    .foregroundColor(.secondary)
+                .accessibilityLabel(isPlaying ? "Dừng" : "Nghe")
             }
         }
     }

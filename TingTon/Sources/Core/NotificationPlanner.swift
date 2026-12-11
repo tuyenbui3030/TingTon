@@ -16,7 +16,7 @@ struct PlannedNotification: Equatable, Identifiable {
     let id: String                 // "\(reminderID.uuidString)@\(Int(fireDate.timeIntervalSince1970))"
     let reminderID: UUID
     let fireDate: Date
-    let title: String              // reminder.displayTitle
+    let title: String              // reminder.title
     let body: String               // picked line text (or "Tíng ton! \(title)" if no line)
     let lineID: String?
     let category: VoiceCategory
@@ -147,7 +147,7 @@ struct NotificationPlanner {
                 id: "\(reminder.id.uuidString)@\(Int(item.date.timeIntervalSince1970))",
                 reminderID: reminder.id,
                 fireDate: item.date,
-                title: reminder.displayTitle,
+                title: reminder.title,
                 body: line?.text ?? "Tíng ton! \(reminder.title)",
                 lineID: line?.id,
                 category: reminder.category,

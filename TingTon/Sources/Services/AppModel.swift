@@ -314,14 +314,14 @@ final class AppModel: ObservableObject {
 
     func soundName(for sound: ReminderSound) -> String {
         let personality = settingsStore.settings.personality
-        let voiceName = "\(personality.emoji) \(personality.name) (ngẫu nhiên)"
+        let voiceName = "\(personality.name) – ngẫu nhiên"
         switch sound {
         case .voicePack:
             return voiceName
         case .custom(let id):
             return soundStore.sound(id: id)?.name ?? voiceName
         case .systemDefault:
-            return "🔔 Âm mặc định iOS"
+            return "Âm báo mặc định của iOS"
         }
     }
 

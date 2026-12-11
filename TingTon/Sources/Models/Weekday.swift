@@ -18,6 +18,18 @@ enum Weekday: Int, Codable, CaseIterable, Identifiable, Comparable {
         }
     }
 
+    var fullName: String {
+        switch self {
+        case .sunday: return "Chủ Nhật"
+        case .monday: return "Thứ Hai"
+        case .tuesday: return "Thứ Ba"
+        case .wednesday: return "Thứ Tư"
+        case .thursday: return "Thứ Năm"
+        case .friday: return "Thứ Sáu"
+        case .saturday: return "Thứ Bảy"
+        }
+    }
+
     static let workdays: Set<Weekday> = [.monday, .tuesday, .wednesday, .thursday, .friday]
     static let weekend: Set<Weekday> = [.saturday, .sunday]
     static let mondayFirst: [Weekday] = [.monday, .tuesday, .wednesday, .thursday, .friday, .saturday, .sunday]

@@ -11,25 +11,18 @@ struct QuietHoursView: View {
     var body: some View {
         List {
             Section {
-                if windows.isEmpty {
-                    Text("Chưa có khoảng yên tĩnh nào. Ban đêm tôi vẫn kêu đấy nhé.")
-                        .foregroundColor(.secondary)
-                }
                 ForEach(windows) { window in
                     HStack {
                         Button {
                             editing = window
                         } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(window.displayName).font(.headline)
-                                Text(window.enabled ? "Đang bật" : "Đang tắt")
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
-                            }
-                            .contentShape(Rectangle())
+                            Text(window.displayName)
+                                .monospacedDigit()
+                                .foregroundColor(window.enabled ? .primary : .secondary)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
-                        Spacer()
                         Toggle("", isOn: enabledBinding(for: window))
                             .labelsHidden()
                     }
@@ -39,41 +32,36 @@ struct QuietHoursView: View {
                     let ids = offsets.map { windows[$0].id }
                     model.updateSettings { s in s.quietWindows.removeAll { ids.contains($0.id) } }
                 }
-                Button {
+                Button("Thêm khoảng thời gian") {
                     Haptics.tap()
                     add(start: TimeOfDay(hour: 22, minute: 0), end: TimeOfDay(hour: 8, minute: 0))
-                } label: {
-                    Label("＋ Thêm khoảng yên tĩnh", systemImage: "plus.circle")
                 }
-            } header: {
-                Text("Các khoảng")
+            } footer: {
+                if windows.isEmpty {
+                    Text("Chưa có khoảng yên tĩnh nào.")
+                }
             }
 
             Section {
-                Button("🌙 22:00–08:00") {
+                Button("Thêm 22:00 – 08:00 (ban đêm)") {
                     add(start: TimeOfDay(hour: 22, minute: 0), end: TimeOfDay(hour: 8, minute: 0))
                 }
-                Button("🧠 09:00–11:30 (deep work)") {
+                Button("Thêm 09:00 – 11:30 (tập trung)") {
                     add(start: TimeOfDay(hour: 9, minute: 0), end: TimeOfDay(hour: 11, minute: 30))
                 }
-            } header: {
-                Text("Gợi ý nhanh")
             }
 
             Section {
-                Picker("Khi trúng giờ yên tĩnh", selection: policyBinding) {
+                Picker("Trong giờ yên tĩnh", selection: policyBinding) {
                     ForEach(QuietHoursPolicy.allCases) { policy in
-                        Text(policy.title).tag(policy)
+                        Text(policy == .skip ? "Bỏ qua" : "Nhắc lặng lẽ").tag(policy)
                     }
                 }
-                .pickerStyle(.inline)
-                .labelsHidden()
-            } header: {
-                Text("Khi trúng giờ yên tĩnh")
             } footer: {
-                Text("Nhắc nhở rơi vào khoảng này sẽ không kêu. Có thể qua đêm, ví dụ 22:00 – 08:00.")
+                Text("Nhắc nhở rơi vào các khoảng này sẽ không phát âm thanh, hoặc bị bỏ qua. Khoảng thời gian có thể qua đêm, ví dụ 22:00 – 08:00.")
             }
         }
+        .listStyle(.insetGrouped)
         .navigationTitle("Giờ yên tĩnh")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $editing) { window in
@@ -130,11 +118,15 @@ private struct QuietWindowEditor: View {
     var body: some View {
         NavigationStack {
             Form {
-                DatePicker("Từ", selection: dateBinding(\.start), displayedComponents: .hourAndMinute)
-                DatePicker("Đến", selection: dateBinding(\.end), displayedComponents: .hourAndMinute)
-                Toggle("Đang bật", isOn: $window.enabled)
+                Section {
+                    DatePicker("Từ", selection: dateBinding(\.start), displayedComponents: .hourAndMinute)
+                    DatePicker("Đến", selection: dateBinding(\.end), displayedComponents: .hourAndMinute)
+                }
+                Section {
+                    Toggle("Đang bật", isOn: $window.enabled)
+                }
             }
-            .navigationTitle(window.displayName)
+            .navigationTitle("Khoảng yên tĩnh")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

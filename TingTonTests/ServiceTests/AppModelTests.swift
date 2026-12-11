@@ -18,7 +18,7 @@ final class AppModelTests: XCTestCase {
     }
 
     private func reminder(_ title: String = "Nước", hour: Int = 9) -> Reminder {
-        Reminder(title: title, emoji: "💧", category: .water, time: TimeOfDay(hour: hour, minute: 0), recurrence: .daily)
+        Reminder(title: title, category: .water, time: TimeOfDay(hour: hour, minute: 0), recurrence: .daily)
     }
 
     private func hasRequests(for r: Reminder) -> Bool {
@@ -48,7 +48,7 @@ final class AppModelTests: XCTestCase {
         model.updateReminder(r)
         XCTAssertEqual(model.reminderStore.reminder(id: r.id)?.title, "Nước 2")
         let updated = await eventually {
-            self.center.requests.contains { $0.content.title == "💧 Nước 2" }
+            self.center.requests.contains { $0.content.title == "Nước 2" }
         }
         XCTAssertTrue(updated)
     }
@@ -124,8 +124,8 @@ final class AppModelTests: XCTestCase {
     }
 
     func testSoundNames() {
-        XCTAssertEqual(model.soundName(for: .voicePack), "😏 Bạn thân (ngẫu nhiên)")
-        XCTAssertEqual(model.soundName(for: .systemDefault), "🔔 Âm mặc định iOS")
+        XCTAssertEqual(model.soundName(for: .voicePack), "Bạn thân – ngẫu nhiên")
+        XCTAssertEqual(model.soundName(for: .systemDefault), "Âm báo mặc định của iOS")
     }
 
     func testTodayItemsMarksPastAndSorts() {
@@ -133,7 +133,7 @@ final class AppModelTests: XCTestCase {
         let noon = cal.date(bySettingHour: 12, minute: 0, second: 0, of: Date())!
         model.addReminder(reminder("Sau", hour: 18))
         model.addReminder(reminder("Trước", hour: 9))
-        model.addReminder(Reminder(title: "Tắt", emoji: "💧", time: TimeOfDay(hour: 10, minute: 0), recurrence: .daily, enabled: false))
+        model.addReminder(Reminder(title: "Tắt", time: TimeOfDay(hour: 10, minute: 0), recurrence: .daily, enabled: false))
 
         let items = model.todayItems(now: noon)
         XCTAssertEqual(items.map { $0.reminder.title }, ["Trước", "Sau"])

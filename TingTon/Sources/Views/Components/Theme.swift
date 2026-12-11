@@ -1,18 +1,25 @@
 import SwiftUI
 
 enum Theme {
-    static let accent: Color = Color.accentColor
-    static let card: Color = Color(.secondarySystemGroupedBackground)
-    static let voice: Color = Color(red: 1.0, green: 0.42, blue: 0.36)
-    static let silent: Color = Color.indigo
-    static let quiet: Color = Color.gray
-    static let cornerRadius: CGFloat = 16
+    static func color(for category: VoiceCategory) -> Color {
+        switch category {
+        case .water: return .blue
+        case .walk: return .green
+        case .eyes: return .teal
+        case .stretch: return .mint
+        case .breakTime: return .brown
+        case .startWork: return .indigo
+        case .lunch: return .orange
+        case .endWork: return .purple
+        case .generic: return .accentColor
+        }
+    }
 
     static func color(for mode: NotificationMode) -> Color {
         switch mode {
-        case .voice: return voice
-        case .silent: return silent
-        case .quiet: return quiet
+        case .voice: return .accentColor
+        case .silent: return .indigo
+        case .quiet: return .gray
         }
     }
 }

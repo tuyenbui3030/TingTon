@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// iOS ringtone-picker style list: checkmark on the selected row; tapping selects and previews.
 struct SoundPickerView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var soundStore: CustomSoundStore
@@ -19,63 +20,39 @@ struct SoundPickerView: View {
     var body: some View {
         List {
             Section {
-                selectRow(
-                    title: "😏 Bạn thân — ngẫu nhiên",
-                    subtitle: "Mỗi lần một câu khác nhau",
-                    isSelected: selection == .voicePack,
-                    onSelect: { selection = .voicePack },
-                    playing: false,
-                    onPlay: { model.preview(sound: .voicePack, category: category) }
-                )
+                selectRow(title: "Bạn thân – ngẫu nhiên", detail: nil, isSelected: selection == .voicePack) {
+                    selection = .voicePack
+                    model.preview(sound: .voicePack, category: category)
+                }
             } header: {
                 Text("Giọng mặc định")
             }
 
             Section {
                 ForEach(soundStore.sounds) { sound in
-                    let id = sound.id.uuidString
-                    selectRow(
-                        title: sound.name,
-                        subtitle: SoundFormat.duration(sound.duration),
-                        isSelected: selection == .custom(id: sound.id),
-                        onSelect: { selection = .custom(id: sound.id) },
-                        playing: audioPlayer.playingID == id,
-                        onPlay: {
-                            if audioPlayer.playingID == id {
-                                audioPlayer.stop()
-                            } else {
-                                audioPlayer.play(fileName: sound.fileName, id: id)
-                            }
-                        }
-                    )
+                    selectRow(title: sound.name,
+                              detail: SoundFormat.duration(sound.duration),
+                              isSelected: selection == .custom(id: sound.id)) {
+                        selection = .custom(id: sound.id)
+                        audioPlayer.play(fileName: sound.fileName, id: sound.id.uuidString)
+                    }
                 }
-                Button {
-                    showRecorder = true
-                } label: {
-                    Text("🎙️ Ghi âm mới")
-                }
-                Button {
-                    showImporter = true
-                } label: {
-                    Text("📁 Nhập từ Files")
-                }
+                Button("Ghi âm mới…") { showRecorder = true }
+                Button("Nhập từ Tệp…") { showImporter = true }
             } header: {
                 Text("Âm thanh của bạn")
             }
 
             Section {
-                selectRow(
-                    title: "🔔 Âm mặc định iOS",
-                    subtitle: nil,
-                    isSelected: selection == .systemDefault,
-                    onSelect: { selection = .systemDefault },
-                    playing: false,
-                    onPlay: nil
-                )
+                selectRow(title: "Âm báo mặc định của iOS", detail: nil, isSelected: selection == .systemDefault) {
+                    selection = .systemDefault
+                    model.preview(sound: .systemDefault, category: category)
+                }
             } header: {
                 Text("Khác")
             }
         }
+        .listStyle(.insetGrouped)
         .navigationTitle("Âm thanh")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showRecorder) {
@@ -91,45 +68,27 @@ struct SoundPickerView: View {
     }
 
     private func selectRow(title: String,
-                           subtitle: String?,
+                           detail: String?,
                            isSelected: Bool,
-                           onSelect: @escaping () -> Void,
-                           playing: Bool,
-                           onPlay: (() -> Void)?) -> some View {
-        HStack(spacing: 12) {
-            Button {
-                Haptics.tap()
-                onSelect()
-            } label: {
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(title).foregroundColor(.primary)
-                        if let subtitle {
-                            Text(subtitle)
-                                .font(.caption)
-                                .foregroundColor(.secondary)
-                        }
-                    }
-                    Spacer()
-                    if isSelected {
-                        Image(systemName: "checkmark")
-                            .foregroundColor(Theme.accent)
-                    }
+                           onSelect: @escaping () -> Void) -> some View {
+        Button {
+            Haptics.tap()
+            onSelect()
+        } label: {
+            HStack {
+                Text(title).foregroundColor(.primary)
+                Spacer()
+                if let detail {
+                    Text(detail)
+                        .foregroundColor(.secondary)
+                        .monospacedDigit()
                 }
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-
-            if let onPlay {
-                Button {
-                    onPlay()
-                } label: {
-                    Image(systemName: playing ? "stop.circle.fill" : "play.circle.fill")
-                        .font(.title2)
-                        .foregroundColor(Theme.accent)
+                if isSelected {
+                    Image(systemName: "checkmark").foregroundColor(.accentColor)
                 }
-                .buttonStyle(.borderless)
             }
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
     }
 }

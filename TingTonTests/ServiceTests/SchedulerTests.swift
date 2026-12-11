@@ -33,7 +33,7 @@ final class SchedulerTests: XCTestCase {
 
     private func daily(_ title: String = "Nước", hour: Int = 9, mode: NotificationMode = .voice,
                        category: VoiceCategory = .water) -> Reminder {
-        Reminder(title: title, emoji: "💧", category: category, time: TimeOfDay(hour: hour, minute: 0),
+        Reminder(title: title, category: category, time: TimeOfDay(hour: hour, minute: 0),
                  recurrence: .daily, notificationMode: mode)
     }
 
@@ -58,7 +58,7 @@ final class SchedulerTests: XCTestCase {
             XCTAssertEqual(req.content.interruptionLevel, .active)
             XCTAssertEqual(req.content.categoryIdentifier, NotificationIDs.categoryReminder)
             XCTAssertEqual(req.content.threadIdentifier, r.id.uuidString)
-            XCTAssertEqual(req.content.title, "💧 Nước")
+            XCTAssertEqual(req.content.title, "Nước")
             XCTAssertEqual(req.content.userInfo[NotificationIDs.userInfoReminderID] as? String, r.id.uuidString)
             XCTAssertEqual(req.content.userInfo[NotificationIDs.userInfoCategory] as? String, "water")
             XCTAssertNotNil(req.content.userInfo[NotificationIDs.userInfoLineID] as? String)
@@ -113,7 +113,7 @@ final class SchedulerTests: XCTestCase {
     func testAtMost60Requests() async {
         let env = makeEnv()
         for i in 0..<10 {
-            env.reminders.add(Reminder(title: "Spam\(i)", emoji: "💧",
+            env.reminders.add(Reminder(title: "Spam\(i)",
                                        time: TimeOfDay(hour: 9, minute: i),
                                        recurrence: .interval(minutes: 5, until: TimeOfDay(hour: 23, minute: 0), days: Set(Weekday.allCases))))
         }
