@@ -1,0 +1,349 @@
+{
+  "personality": "friend",
+  "voice": null,
+  "lines": {
+    "water": [
+      {
+        "id": "water_01",
+        "text": "Tíng ton! Người ơi, uống nước đi.",
+        "speech": null
+      },
+      {
+        "id": "water_02",
+        "text": "Tíng ton! Thận đang réo kìa.",
+        "speech": null
+      },
+      {
+        "id": "water_03",
+        "text": "Tíng ton! Cơ thể đang hơi khô.",
+        "speech": null
+      },
+      {
+        "id": "water_04",
+        "text": "Tíng ton! Hydration đang có độ trễ nhẹ.",
+        "speech": null
+      },
+      {
+        "id": "water_05",
+        "text": "Tíng ton! Một ngụm thôi, không ai bắt uống cả bình.",
+        "speech": null
+      },
+      {
+        "id": "water_06",
+        "text": "Tíng ton! Cái bình nước ngồi đó nhìn ông nãy giờ.",
+        "speech": null
+      },
+      {
+        "id": "water_07",
+        "text": "Tíng ton! Uống nước đi. Cà phê không tính.",
+        "speech": null
+      },
+      {
+        "id": "water_08",
+        "text": "Tíng ton! Nước thì miễn phí. Đi khám thận thì không.",
+        "speech": null
+      },
+      {
+        "id": "water_09",
+        "text": "Tíng ton! Pin cơ thể còn mười phần trăm. Sạc bằng nước.",
+        "speech": null
+      },
+      {
+        "id": "water_10",
+        "text": "Tíng ton! Trà sữa không phải là nước nha.",
+        "speech": null
+      }
+    ],
+    "walk": [
+      {
+        "id": "walk_01",
+        "text": "Tíng ton! Cái ghế không phải quê hương.",
+        "speech": null
+      },
+      {
+        "id": "walk_02",
+        "text": "Tíng ton! Ông ngồi từ đời nào rồi?",
+        "speech": null
+      },
+      {
+        "id": "walk_03",
+        "text": "Tíng ton! Đứng lên đi chiến thần.",
+        "speech": null
+      },
+      {
+        "id": "walk_04",
+        "text": "Tíng ton! Đi một vòng đi. Bug không chạy theo đâu.",
+        "speech": null
+      },
+      {
+        "id": "walk_05",
+        "text": "Tíng ton! Chân vẫn còn đó. Dùng thử xem.",
+        "speech": null
+      },
+      {
+        "id": "walk_06",
+        "text": "Tíng ton! Ngồi lâu quá, cái ghế cũng mệt.",
+        "speech": null
+      },
+      {
+        "id": "walk_07",
+        "text": "Tíng ton! Đi rót cốc nước, tiện thể làm người lại.",
+        "speech": null
+      },
+      {
+        "id": "walk_08",
+        "text": "Tíng ton! Hai trăm bước thôi. Không phải chạy marathon.",
+        "speech": null
+      }
+    ],
+    "eyes": [
+      {
+        "id": "eyes_01",
+        "text": "Tíng ton! Mắt ông sắp xin nghỉ việc rồi.",
+        "speech": null
+      },
+      {
+        "id": "eyes_02",
+        "text": "Tíng ton! Cho đôi mắt được sống.",
+        "speech": null
+      },
+      {
+        "id": "eyes_03",
+        "text": "Tíng ton! Peak màn hình rồi.",
+        "speech": null
+      },
+      {
+        "id": "eyes_04",
+        "text": "Tíng ton! Nhìn ra xa hai mươi giây. Không phải nhìn điện thoại.",
+        "speech": null
+      },
+      {
+        "id": "eyes_05",
+        "text": "Tíng ton! Nhắm mắt lại. Không phải để ngủ.",
+        "speech": null
+      },
+      {
+        "id": "eyes_06",
+        "text": "Tíng ton! Mắt đang chạy một trăm phần trăm CPU.",
+        "speech": null
+      },
+      {
+        "id": "eyes_07",
+        "text": "Tíng ton! Nhìn ra cửa sổ đi. Thế giới vẫn còn đó.",
+        "speech": null
+      },
+      {
+        "id": "eyes_08",
+        "text": "Tíng ton! Chớp mắt vài cái. Miễn phí mà.",
+        "speech": null
+      }
+    ],
+    "stretch": [
+      {
+        "id": "stretch_01",
+        "text": "Tíng ton! Ông đang thành hình chữ C rồi.",
+        "speech": null
+      },
+      {
+        "id": "stretch_02",
+        "text": "Tíng ton! Cột sống gửi lời chào.",
+        "speech": null
+      },
+      {
+        "id": "stretch_03",
+        "text": "Tíng ton! Vươn vai đi. Không ai quay video đâu.",
+        "speech": null
+      },
+      {
+        "id": "stretch_04",
+        "text": "Tíng ton! Cái cổ đang chạy phiên bản cũ. Cập nhật đi.",
+        "speech": null
+      },
+      {
+        "id": "stretch_05",
+        "text": "Tíng ton! Xoay vai vài vòng. Deadline chờ được.",
+        "speech": null
+      },
+      {
+        "id": "stretch_06",
+        "text": "Tíng ton! Lưng ông vừa mở ticket khiếu nại.",
+        "speech": null
+      },
+      {
+        "id": "stretch_07",
+        "text": "Tíng ton! Duỗi người tí. Tư thế này không ai khen đâu.",
+        "speech": null
+      }
+    ],
+    "breakTime": [
+      {
+        "id": "breakTime_01",
+        "text": "Tíng ton! Não lag rồi. Restart năm phút.",
+        "speech": null
+      },
+      {
+        "id": "breakTime_02",
+        "text": "Tíng ton! Nghỉ tí đi. Deadline chưa chạy mất đâu.",
+        "speech": null
+      },
+      {
+        "id": "breakTime_03",
+        "text": "Tíng ton! Đi pha cốc gì đó. Làm người bình thường năm phút.",
+        "speech": null
+      },
+      {
+        "id": "breakTime_04",
+        "text": "Tíng ton! Nhìn màn hình lâu hơn không làm ông giỏi hơn.",
+        "speech": null
+      },
+      {
+        "id": "breakTime_05",
+        "text": "Tíng ton! Bộ nhớ đầy rồi. Xả cache đi.",
+        "speech": null
+      },
+      {
+        "id": "breakTime_06",
+        "text": "Tíng ton! Nghỉ năm phút. Công ty vẫn đứng vững.",
+        "speech": null
+      },
+      {
+        "id": "breakTime_07",
+        "text": "Tíng ton! Đây là tín hiệu vũ trụ bảo ông nghỉ.",
+        "speech": null
+      }
+    ],
+    "startWork": [
+      {
+        "id": "startWork_01",
+        "text": "Tíng ton! Vào việc thôi. Tiền chưa tự kiếm đâu.",
+        "speech": null
+      },
+      {
+        "id": "startWork_02",
+        "text": "Tíng ton! Hôm nay lại đi làm thuê cho tư bản.",
+        "speech": null
+      },
+      {
+        "id": "startWork_03",
+        "text": "Tíng ton! Mở máy lên. Mail không tự trả lời đâu.",
+        "speech": null
+      },
+      {
+        "id": "startWork_04",
+        "text": "Tíng ton! Một ngày mới, một đống task cũ.",
+        "speech": null
+      },
+      {
+        "id": "startWork_05",
+        "text": "Tíng ton! Bắt đầu thôi. Làm sớm thì về sớm. Về lý thuyết.",
+        "speech": null
+      },
+      {
+        "id": "startWork_06",
+        "text": "Tíng ton! Cà phê xong chưa? Vào việc nào.",
+        "speech": null
+      }
+    ],
+    "lunch": [
+      {
+        "id": "lunch_01",
+        "text": "Tíng ton! Giờ ăn trưa. Cơm không tự bay vào miệng.",
+        "speech": null
+      },
+      {
+        "id": "lunch_02",
+        "text": "Tíng ton! Đói thì code cũng bug. Đi ăn.",
+        "speech": null
+      },
+      {
+        "id": "lunch_03",
+        "text": "Tíng ton! Ăn trước màn hình không tính là nghỉ trưa.",
+        "speech": null
+      },
+      {
+        "id": "lunch_04",
+        "text": "Tíng ton! Cái bụng vừa gửi tin nhắn khẩn.",
+        "speech": null
+      },
+      {
+        "id": "lunch_05",
+        "text": "Tíng ton! Nghỉ trưa là quyền lợi, không phải phần thưởng.",
+        "speech": null
+      },
+      {
+        "id": "lunch_06",
+        "text": "Tíng ton! Đi ăn thôi. Tin nhắn để sau.",
+        "speech": null
+      }
+    ],
+    "endWork": [
+      {
+        "id": "endWork_01",
+        "text": "Tíng ton! Hết giờ rồi. Công ty không phải nhà.",
+        "speech": null
+      },
+      {
+        "id": "endWork_02",
+        "text": "Tíng ton! Logout đi chiến thần.",
+        "speech": null
+      },
+      {
+        "id": "endWork_03",
+        "text": "Tíng ton! Về thôi. Việc còn đó, mai nó vẫn ở đó.",
+        "speech": null
+      },
+      {
+        "id": "endWork_04",
+        "text": "Tíng ton! Hết ca. Phần còn lại để ông của ngày mai lo.",
+        "speech": null
+      },
+      {
+        "id": "endWork_05",
+        "text": "Tíng ton! Tắt máy đi. Lương không tính theo giờ ngồi.",
+        "speech": null
+      },
+      {
+        "id": "endWork_06",
+        "text": "Tíng ton! Gập laptop lại. Không ai trả tiền tăng ca tự nguyện.",
+        "speech": null
+      }
+    ],
+    "generic": [
+      {
+        "id": "generic_01",
+        "text": "Tíng ton! Có việc nè. Đừng giả vờ quên.",
+        "speech": null
+      },
+      {
+        "id": "generic_02",
+        "text": "Tíng ton! Ông dặn tôi nhắc cái này đó.",
+        "speech": null
+      },
+      {
+        "id": "generic_03",
+        "text": "Tíng ton! Nhắc nhẹ thôi. Làm hay không là quyền của ông.",
+        "speech": null
+      },
+      {
+        "id": "generic_04",
+        "text": "Tíng ton! Tới giờ rồi nha.",
+        "speech": null
+      },
+      {
+        "id": "generic_05",
+        "text": "Tíng ton! Ông của quá khứ nhờ tôi nhắc ông.",
+        "speech": null
+      },
+      {
+        "id": "generic_06",
+        "text": "Tíng ton! Ê, cái việc đó đó.",
+        "speech": null
+      },
+      {
+        "id": "generic_07",
+        "text": "Tíng ton! Đến hẹn lại lên.",
+        "speech": null
+      }
+    ]
+  }
+}
