@@ -70,8 +70,8 @@ final class TingTonUITests: XCTestCase {
         XCTAssertTrue(delete.waitForExistence(timeout: 5))
         delete.tap()
 
-        let confirmById = app.buttons["confirmDeleteButton"]
-        let confirmByLabel = app.buttons["Xoá"]
+        let confirmById = app.buttons["confirmDeleteButton"].firstMatch
+        let confirmByLabel = app.buttons["Xoá"].firstMatch
         if confirmById.waitForExistence(timeout: 3) {
             confirmById.tap()
         } else {
