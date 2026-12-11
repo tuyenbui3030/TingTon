@@ -1,0 +1,107 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Archive (unsigned)
+        run: |
+          set -o pipefail
+          if command -v xcpretty >/dev/null 2>&1; then PRETTY="xcpretty"; else PRETTY="cat"; fi
+          xcodebuild \
+            -project TingTon.xcodeproj \
+            -scheme TingTon \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/TingTon.xcarchive \
+            archive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            | $PRETTY
+
+      - name: Package IPA
+        run: |
+          set -euo pipefail
+          rm -rf Payload TingTon-unsigned.ipa
+          mkdir Payload
+          cp -R build/TingTon.xcarchive/Products/Applications/TingTon.app Payload/
+          zip -qry TingTon-unsigned.ipa Payload
+          ls -lh TingTon-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v5
+        with:
+          name: TingTon-ipa
+          path: TingTon-unsigned.ipa
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: TingTon-unsigned.ipa
+          generate_release_notes: true
+
+  test:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Test on simulator
+        run: |
+          set -o pipefail
+          if command -v xcpretty >/dev/null 2>&1; then PRETTY="xcpretty"; else PRETTY="cat"; fi
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];ks=sorted([k for k in d if 'iOS' in k],key=lambda k:[int(x) for x in k.rsplit('iOS-',1)[1].split('-')]);print(next(x['udid'] for k in reversed(ks) for x in d[k] if x['name'].startswith('iPhone')))")
+          xcodebuild test -project TingTon.xcodeproj -scheme TingTon -destination "id=$UDID" CODE_SIGNING_ALLOWED=NO -resultBundlePath TestResults.xcresult | $PRETTY
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: TingTon-test-results
+          path: TestResults.xcresult
+          retention-days: 7
+          if-no-files-found: ignore

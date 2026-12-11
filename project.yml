@@ -1,0 +1,91 @@
+name: TingTon
+options:
+  bundleIdPrefix: com.tuyenbui3030
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  TingTon:
+    type: application
+    platform: iOS
+    sources:
+      - path: TingTon/Sources
+      - path: TingTon/Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tuyenbui3030.tington
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 1
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: TingTon/Info.plist
+      properties:
+        CFBundleDisplayName: "Tíng Ton"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSMicrophoneUsageDescription: "Tíng Ton chỉ dùng micro khi bạn bấm Ghi âm để thu giọng nhắc của riêng bạn. Âm thanh chỉ lưu trên máy. / Tíng Ton uses the microphone only when you tap Record to capture your own reminder voice. Audio stays on your device."
+        NSCalendarsUsageDescription: "Tíng Ton đọc lịch (chỉ đọc) để tự im khi bạn đang họp, nếu bạn bật tính năng này. Dữ liệu không rời khỏi máy. / Tíng Ton reads your calendar (read-only) to auto-silence reminders during meetings, if you opt in. Data never leaves your device."
+        NSCalendarsFullAccessUsageDescription: "Tíng Ton đọc lịch (chỉ đọc) để tự im khi bạn đang họp, nếu bạn bật tính năng này. Dữ liệu không rời khỏi máy. / Tíng Ton reads your calendar (read-only) to auto-silence reminders during meetings, if you opt in. Data never leaves your device."
+        UIBackgroundModes:
+          - fetch
+        BGTaskSchedulerPermittedIdentifiers:
+          - com.tuyenbui3030.tington.refresh
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIRequiredDeviceCapabilities:
+          - arm64
+        ITSAppUsesNonExemptEncryption: false
+  TingTonTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - TingTonTests
+    dependencies:
+      - target: TingTon
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.tuyenbui3030.tington.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/TingTon.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TingTon"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+  TingTonUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - TingTonUITests
+    dependencies:
+      - target: TingTon
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.tuyenbui3030.tington.uitests
+        TEST_TARGET_NAME: TingTon
+schemes:
+  TingTon:
+    build:
+      targets:
+        TingTon: all
+        TingTonTests: [test]
+        TingTonUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - TingTonTests
+        - TingTonUITests
+    archive:
+      config: Release
