@@ -74,16 +74,19 @@ enum AudioProcessor {
                 throw AudioProcessorError.conversionFailed
             }
 
-            var framesRead: AVAudioFramePosition = 0
+            // Reference-type counter: the converter's input block may be treated as @Sendable by newer SDKs,
+            // which forbids mutating a captured local `var`.
+            final class Counter { var value: AVAudioFramePosition = 0 }
+            let framesRead = Counter()
             var finished = false
             while !finished {
                 var convertError: NSError?
                 let status = converter.convert(to: outBuffer, error: &convertError) { _, inputStatus in
-                    if framesRead >= totalFrames {
+                    if framesRead.value >= totalFrames {
                         inputStatus.pointee = .endOfStream
                         return nil
                     }
-                    let toRead = AVAudioFrameCount(min(AVAudioFramePosition(chunk), totalFrames - framesRead))
+                    let toRead = AVAudioFrameCount(min(AVAudioFramePosition(chunk), totalFrames - framesRead.value))
                     inBuffer.frameLength = 0
                     do {
                         try input.read(into: inBuffer, frameCount: toRead)
@@ -95,7 +98,7 @@ enum AudioProcessor {
                         inputStatus.pointee = .endOfStream
                         return nil
                     }
-                    framesRead += AVAudioFramePosition(inBuffer.frameLength)
+                    framesRead.value += AVAudioFramePosition(inBuffer.frameLength)
                     inputStatus.pointee = .haveData
                     return inBuffer
                 }

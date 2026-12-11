@@ -64,9 +64,10 @@ final class TingTonUITests: XCTestCase {
         createReminder(title: "Review PR")
         element("reminderRow_Review PR").tap()
 
+        XCTAssertTrue(app.textFields["titleField"].waitForExistence(timeout: 5))
         let delete = app.buttons["deleteButton"]
-        XCTAssertTrue(delete.waitForExistence(timeout: 5))
         scrollUntilVisible(delete)
+        XCTAssertTrue(delete.waitForExistence(timeout: 5))
         delete.tap()
 
         let confirmById = app.buttons["confirmDeleteButton"]
@@ -105,12 +106,10 @@ final class TingTonUITests: XCTestCase {
 
         let generate = app.buttons["officeGenerateButton"]
         XCTAssertTrue(generate.waitForExistence(timeout: 5))
-        scrollUntilVisible(generate)
         generate.tap()
 
         let save = app.buttons["officeSaveButton"]
         XCTAssertTrue(save.waitForExistence(timeout: 5))
-        scrollUntilVisible(save)
         save.tap()
 
         // At least 5 distinct routine rows should exist (scroll the home list if needed).

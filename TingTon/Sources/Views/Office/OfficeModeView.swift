@@ -33,6 +33,20 @@ struct OfficeModeView: View {
                     Button("Huỷ") { dismiss() }
                         .accessibilityIdentifier("officeCancelButton")
                 }
+                ToolbarItem(placement: .confirmationAction) {
+                    if let items = preview {
+                        Button("Lưu") { save(items) }
+                            .disabled(items.isEmpty)
+                            .accessibilityIdentifier("officeSaveButton")
+                    } else {
+                        Button("Tạo lịch") {
+                            Haptics.tap()
+                            preview = OfficeRoutineGenerator.generate(from: profile)
+                        }
+                        .disabled(!canGenerate)
+                        .accessibilityIdentifier("officeGenerateButton")
+                    }
+                }
             }
         }
         .onAppear {
@@ -84,7 +98,7 @@ struct OfficeModeView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .disabled(!canGenerate)
-                .accessibilityIdentifier("officeGenerateButton")
+                .accessibilityIdentifier("officeGenerateFormButton")
             }
         }
     }
@@ -138,7 +152,7 @@ struct OfficeModeView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .disabled(items.isEmpty)
-                .accessibilityIdentifier("officeSaveButton")
+                .accessibilityIdentifier("officeSaveListButton")
                 Button {
                     Haptics.tap()
                     preview = nil
